@@ -15,6 +15,7 @@ import {
 	fetchObjectDefinitions,
 } from '../../fetchUtil';
 import {CheckboxParameter} from './CheckboxParameter';
+import {SingleSelectAIHubAgent} from './SingleSelectAIHubAgent';
 import {SingleSelectAddObjectEntry} from './SingleSelectAddObjectEntry';
 import {SingleSelectNotification} from './SingleSelectNotification';
 import {updateUsePreferredLanguageForGuestsParameter} from './updateUsePreferredLanguageForGuestsParameter';
@@ -22,6 +23,7 @@ import {updateUsePreferredLanguageForGuestsParameter} from './updateUsePreferred
 import './ThenContainer.scss';
 
 interface ThenContainerProps {
+	aiHubAgentDefinitions: AIHubAgentDefinition[];
 	disabled: boolean;
 	errors: ActionError;
 	hasUserNotificationHandler: boolean;
@@ -51,6 +53,7 @@ export type NotificationTemplateAction = {
 };
 
 export function ThenContainer({
+	aiHubAgentDefinitions,
 	disabled,
 	errors,
 	hasUserNotificationHandler,
@@ -214,6 +217,18 @@ export function ThenContainer({
 							</Option>
 						)}
 					</SingleSelect>
+
+					{values.objectActionExecutorKey === 'ai-hub-agent' && (
+						<SingleSelectAIHubAgent
+							aiHubAgentDefinitions={aiHubAgentDefinitions}
+							errors={errors}
+							setCurrentObjectDefinitionFields={
+								setCurrentObjectDefinitionFields
+							}
+							setValues={setValues}
+							values={values}
+						/>
+					)}
 
 					{values.objectActionExecutorKey === 'add-object-entry' && (
 						<SingleSelectAddObjectEntry
